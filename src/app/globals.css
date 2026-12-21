@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* New Architectural Editorial Palette: Alabaster Linen, Midnight Indigo, Vermilion Copper & Cobalt */
+  --color-alabaster: #fbf8f3;
+  --color-sand-100: #f3ede2;
+  --color-sand-200: #e5dccb;
+  --color-ink-950: #111827;
+  --color-ink-900: #162036;
+  --color-ink-800: #22304f;
+  --color-ink-700: #33456b;
+  --color-copper-500: #c83e2b;
+  --color-copper-600: #a83020;
+  --color-copper-700: #872417;
+  --color-gold-400: #f59e0b;
+  --color-gold-100: #fef3c7;
+  --color-cobalt-600: #1d4ed8;
+  --color-cobalt-500: #2563eb;
+
+  /* Keep compatibility aliases pointing to the new palette */
+  --color-pine-950: #111827;
+  --color-pine-900: #162036;
+  --color-pine-800: #22304f;
+  --color-pine-700: #33456b;
+  --color-mint-100: #f3ede2;
+  --color-mint-50: #fbf8f3;
+  --color-cta-500: #c83e2b;
+  --color-cta-600: #a83020;
+  --color-cta-700: #872417;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fbf8f3;
+    color: #162036;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Active & In-Body Links: Underlined with vibrant Cobalt + Sunburst Gold Pop-Up highlight */
+.body-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: #3b82f6;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+  padding: 0.04rem 0.2rem;
+  margin: 0 -0.08rem;
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.body-link:hover,
+.body-link:focus-visible {
+  color: #111827;
+  background-color: #fde047;
+  text-decoration-color: #c83e2b;
+  text-decoration-thickness: 2.5px;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+  outline: none;
+}
+
+.body-link:active {
+  color: #ffffff;
+  background-color: #c83e2b;
+  text-decoration-color: #ffffff;
+}
+
+/* Dark surface variant for in-body links */
+.body-link-light {
+  color: #fbbf24;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: #f59e0b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+  padding: 0.04rem 0.2rem;
+  transition: all 180ms ease;
+}
+
+.body-link-light:hover,
+.body-link-light:focus-visible {
+  color: #111827;
+  background-color: #fde047;
+  text-decoration-color: #c83e2b;
+}
+
+/* Navigation active link */
+.nav-link-active {
+  color: #111827;
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: #c83e2b;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 7px;
+}
+
+/* Subtle architectural grid backdrop */
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(22, 32, 54, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 32, 54, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle pulsing live badge */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(200, 62, 43, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 11px rgba(200, 62, 43, 0);
+  }
+  100% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(200, 62, 43, 0);
+  }
+}
+
+.cta-pulse {
+  animation: pulse-ring 2.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-pulse {
+    animation: none;
+  }
+}
