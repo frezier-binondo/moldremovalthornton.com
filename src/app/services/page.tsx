@@ -47,20 +47,19 @@ export default function ServicesHubPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        {/* 9 Service Silo Editorial Cards */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <section aria-labelledby="all-services-grid">
-          <AnimatedSection className="max-w-3xl border-b-2 border-ink-950 pb-6">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-copper-600">
+          <AnimatedSection className="max-w-3xl">
+            <span className="inline-flex items-center rounded-full bg-sky-50 px-3.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-600/15">
               Complete 9-Service Architecture
-            </p>
+            </span>
             <h2
               id="all-services-grid"
-              className="mt-2 font-display text-3xl font-bold text-ink-950 sm:text-4xl"
+              className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl"
             >
               Every Mold &amp; Moisture Problem Requires Engineered Containment
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Select any specialized remediation discipline below to read full Thornton building
               science details, containment procedures, and caller readiness steps—or tap Call Now
               for direct phone guidance.
@@ -72,9 +71,9 @@ export default function ServicesHubPage() {
               <AnimatedCard
                 key={service.slug}
                 delay={idx * 0.04}
-                className="group flex flex-col overflow-hidden rounded-2xl border-2 border-ink-950 bg-white shadow-[6px_6px_0px_#162036]"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:border-blue-300/70 hover:shadow-2xl hover:shadow-slate-900/10"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand-100">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
                     src={service.heroImage}
                     alt={service.heroAlt}
@@ -82,27 +81,27 @@ export default function ServicesHubPage() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute left-3 top-3 rounded-md border border-ink-950 bg-amber-300 px-2.5 py-0.5 font-mono text-xs font-extrabold text-ink-950">
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-sky-300 backdrop-blur-md">
                     0{idx + 1}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-xl font-bold text-ink-950">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-700">
+                  <h3 className="font-display text-xl font-bold text-slate-950">{service.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {service.cardSummary}
                   </p>
-                  <ul className="mt-4 space-y-2 border-t border-ink-950/10 pt-4 text-xs text-ink-800">
+                  <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
                     {service.quickFacts.map((fact, fIdx) => (
                       <li key={fIdx} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-copper-500"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600"
                           aria-hidden="true"
                         />
                         <span>{fact}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 border-t border-ink-950/10 pt-4">
+                  <div className="mt-6 border-t border-slate-100 pt-4">
                     <Link
                       href={`/services/${service.slug}`}
                       className="body-link inline-flex items-center gap-1.5 text-sm"
@@ -117,7 +116,6 @@ export default function ServicesHubPage() {
           </div>
         </section>
 
-        {/* Deep Locally-Optimized Services Overview Content */}
         <div className="mt-16">
           <RichContentSections sections={SERVICES_HUB_SECTIONS} />
         </div>

@@ -82,7 +82,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <RichContentSections sections={post.sections} />
 
         <PhoneOnlyReadiness
@@ -92,12 +92,15 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
 
         {/* Related Blog Posts */}
         <section className="mt-16" aria-labelledby="more-guides-heading">
-          <AnimatedSection className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink-950 pb-4">
+          <AnimatedSection className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-copper-600">
+              <span className="inline-flex items-center rounded-full bg-sky-50 px-3.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-600/15">
                 Keep Reading
-              </p>
-              <h2 id="more-guides-heading" className="mt-1 font-display text-2xl font-bold text-ink-950">
+              </span>
+              <h2
+                id="more-guides-heading"
+                className="mt-3 font-display text-2xl font-bold text-slate-950 sm:text-3xl"
+              >
                 More Thornton Mold &amp; Moisture Guides
               </h2>
             </div>
@@ -106,28 +109,28 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
             </Link>
           </AnimatedSection>
 
-          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {relatedPosts.map((rel, idx) => (
               <AnimatedCard
                 key={rel.slug}
                 delay={idx * 0.05}
-                className="flex flex-col overflow-hidden rounded-2xl border-2 border-ink-950 bg-white shadow-[5px_5px_0px_#162036]"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs transition-all hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/10"
               >
-                <div className="relative aspect-[16/10] w-full bg-sand-100">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
                     src={rel.coverImage}
                     alt={rel.coverAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-copper-600">
+                  <p className="text-[11px] font-semibold text-blue-700">
                     {rel.category} • {rel.readTime}
                   </p>
-                  <h3 className="mt-2 font-display text-lg font-bold text-ink-950">{rel.title}</h3>
-                  <div className="mt-4 border-t border-ink-950/10 pt-3">
+                  <h3 className="mt-2 font-display text-lg font-bold text-slate-950">{rel.title}</h3>
+                  <div className="mt-4 border-t border-slate-100 pt-3">
                     <Link
                       href={`/blog/${rel.slug}`}
                       className="body-link inline-flex items-center gap-1 text-xs"

@@ -20,20 +20,20 @@ export function CallNowButton({
   fullWidth = false,
 }: CallNowButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2.5 rounded-full font-sans font-bold tracking-wide transition-all duration-200 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-copper-500";
+    "inline-flex items-center justify-center gap-2.5 rounded-full font-display font-semibold tracking-tight transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500";
 
   const variants = {
     primary:
-      "border-2 border-ink-950 bg-copper-500 text-white shadow-[4px_4px_0px_#111827] hover:bg-copper-600 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#111827]",
+      "bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-lg shadow-blue-600/30 hover:from-blue-700 hover:to-sky-600 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/40",
     secondary:
-      "border-2 border-ink-950 bg-amber-300 text-ink-950 shadow-[4px_4px_0px_#111827] hover:bg-amber-200 hover:-translate-y-0.5",
+      "bg-white text-slate-950 shadow-lg shadow-slate-950/15 ring-1 ring-slate-200 hover:bg-sky-50 hover:-translate-y-0.5",
     outline:
-      "border-2 border-copper-500 text-copper-600 bg-white hover:bg-copper-500 hover:text-white",
-    dark: "border-2 border-amber-400/70 bg-ink-900 text-white shadow-[4px_4px_0px_#f59e0b] hover:bg-ink-800 hover:-translate-y-0.5",
+      "border border-blue-600/30 bg-blue-50/70 text-blue-700 hover:bg-blue-600 hover:text-white",
+    dark: "bg-slate-900 text-white shadow-lg shadow-slate-900/20 hover:bg-slate-800 hover:-translate-y-0.5",
   };
 
   const sizes = {
-    sm: "px-5 py-2 text-sm",
+    sm: "px-5 py-2.5 text-sm",
     md: "px-6 py-3 text-sm sm:text-base",
     lg: "px-8 py-4 text-base sm:text-lg",
   };

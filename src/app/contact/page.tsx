@@ -49,21 +49,20 @@ export default function ContactPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        {/* Direct Phone-Only Dispatch Card + Interactive Map */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <AnimatedSection>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left Phone-Only Info Panel (NO LEAD FORM!) */}
-            <div className="flex flex-col justify-between rounded-3xl border-2 border-ink-950 bg-white p-7 shadow-[8px_8px_0px_#162036] sm:p-10 lg:col-span-5">
+            {/* Sleek Phone-Only Dispatch Card (NO LEAD FORM!) */}
+            <div className="flex flex-col justify-between rounded-[2rem] border border-slate-200/80 bg-white p-7 shadow-xl shadow-slate-900/10 sm:p-10 lg:col-span-5">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-md border border-ink-950 bg-amber-300 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-950">
-                  <span className="h-2 w-2 rounded-full bg-copper-600 animate-pulse" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   Live Phone Dispatch Open 24/7
-                </p>
-                <h2 className="mt-4 font-display text-3xl font-bold text-ink-950">
+                </span>
+                <h2 className="mt-4 font-display text-3xl font-bold text-slate-950">
                   Tap Below to Connect Immediately
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
                   We intentionally do not use web lead forms so urgent Thornton homeowners and
                   facility managers never sit waiting in an inbox while mold spreads. One quick
                   call connects you directly to local remediation guidance.
@@ -73,35 +72,35 @@ export default function ContactPage() {
                   <CallNowButton size="lg" fullWidth showPulse />
                 </div>
 
-                <div className="mt-8 space-y-4 border-t-2 border-ink-950/10 pt-6 text-sm text-ink-800">
+                <div className="mt-8 space-y-4 border-t border-slate-100 pt-6 text-sm text-slate-700">
                   <div className="flex items-start gap-3">
-                    <PhoneCall className="mt-0.5 h-5 w-5 shrink-0 text-copper-500" aria-hidden="true" />
+                    <PhoneCall className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-ink-950">Direct Phone-Only Triage</p>
-                      <p className="text-xs text-ink-600">
+                      <p className="font-semibold text-slate-950">Direct Phone-Only Triage</p>
+                      <p className="text-xs text-slate-500">
                         Immediate step-by-step containment advice and scheduling on the first call.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-cobalt-600" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-ink-950">Service Hours</p>
-                      <p className="text-xs text-ink-600">{SITE_CONFIG.hours}</p>
+                      <p className="font-semibold text-slate-950">Service Hours</p>
+                      <p className="text-xs text-slate-500">{SITE_CONFIG.hours}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-copper-500" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-ink-950">Primary Service Area</p>
-                      <p className="text-xs text-ink-600">{SITE_CONFIG.serviceAreaSummary}</p>
+                      <p className="font-semibold text-slate-950">Primary Service Area</p>
+                      <p className="text-xs text-slate-500">{SITE_CONFIG.serviceAreaSummary}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cobalt-600" aria-hidden="true" />
+                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-ink-950">Certified Containment</p>
-                      <p className="text-xs text-ink-600">
+                      <p className="font-semibold text-slate-950">Certified Containment</p>
+                      <p className="text-xs text-slate-500">
                         ANSI/IICRC S520 negative-air HEPA standards across residential &amp;
                         commercial sites.
                       </p>
@@ -110,8 +109,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="mt-8 border-t-2 border-ink-950/10 pt-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink-600">
+              <div className="mt-8 border-t border-slate-100 pt-5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
                   Nearby Markets Served
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-xs">
@@ -124,14 +123,14 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right Interactive Google Map Panel */}
-            <div className="flex flex-col overflow-hidden rounded-3xl border-2 border-ink-950 bg-white shadow-[8px_8px_0px_#162036] lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink-950 bg-ink-950 px-6 py-4 text-alabaster">
+            {/* Interactive Map Card */}
+            <div className="flex flex-col overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-xl shadow-slate-900/10 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-950 px-6 py-4 text-white">
                 <div>
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
                     Interactive Service Area Map
                   </p>
-                  <h2 className="font-display text-xl font-bold">
+                  <h2 className="font-display text-lg font-bold">
                     Thornton, Colorado Dispatch Zone
                   </h2>
                 </div>
@@ -145,7 +144,7 @@ export default function ContactPage() {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-              <div className="relative min-h-[420px] flex-1 bg-sand-100">
+              <div className="relative min-h-[420px] flex-1 bg-slate-100">
                 <iframe
                   title="Mold Removal Thornton CO Location Map"
                   src={SITE_CONFIG.mapEmbedUrl}

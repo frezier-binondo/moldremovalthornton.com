@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileStickyCallBar } from "@/components/MobileStickyCallBar";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-const fraunces = Fraunces({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-space",
   display: "swap",
 });
 
-const outfit = Outfit({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-dm",
   display: "swap",
 });
 
@@ -50,11 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-ink-950">
+    <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
+      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-sky-200 selection:text-slate-950">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

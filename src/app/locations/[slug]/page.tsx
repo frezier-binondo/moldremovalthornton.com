@@ -79,12 +79,12 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         ]}
       />
 
-      {/* Local Neighborhood & Zip Band */}
-      <section className="border-b-2 border-ink-950 bg-ink-950 text-alabaster">
+      {/* Sleek Neighborhood & Zip Band */}
+      <section className="border-b border-slate-200/80 bg-surface/80">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/15 bg-ink-900 p-5">
-              <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 {loc.city} Neighborhoods Served
               </p>
@@ -92,7 +92,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                 {loc.neighborhoods.map((n) => (
                   <span
                     key={n}
-                    className="rounded-md border border-white/15 bg-ink-950 px-3 py-1 text-xs font-semibold text-alabaster"
+                    className="rounded-full bg-surface px-3.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200"
                   >
                     {n}
                   </span>
@@ -100,8 +100,8 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-ink-900 p-5">
-              <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 {loc.city} ZIP Codes &amp; Dispatch Coverage
               </p>
@@ -109,13 +109,13 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                 {loc.zipCodes.map((z) => (
                   <span
                     key={z}
-                    className="rounded-md bg-amber-300 px-3 py-1 font-mono text-xs font-extrabold text-ink-950"
+                    className="rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-3.5 py-1 text-xs font-bold text-white shadow-xs"
                   >
                     {z}
                   </span>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-slate-300">
+              <p className="mt-3 text-xs text-slate-500">
                 Direct phone-dispatched HEPA containment from our nearby Thornton headquarters.
               </p>
             </div>
@@ -123,7 +123,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <RichContentSections sections={loc.sections} />
 
         <PhoneOnlyReadiness
@@ -133,13 +133,13 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
 
         {/* Core Services Available in This Market */}
         <section className="my-16" aria-labelledby="city-services-heading">
-          <AnimatedSection className="border-b-2 border-ink-950 pb-4">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-copper-600">
+          <AnimatedSection>
+            <span className="inline-flex items-center rounded-full bg-sky-50 px-3.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-600/15">
               Full Remediation Silo in {loc.city}
-            </p>
+            </span>
             <h2
               id="city-services-heading"
-              className="mt-1 font-display text-2xl font-bold text-ink-950 sm:text-3xl"
+              className="mt-3 font-display text-2xl font-bold text-slate-950 sm:text-3xl"
             >
               All 9 Mold Services Available in {loc.city}, {loc.state}
             </h2>
@@ -149,13 +149,13 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
               <AnimatedCard
                 key={svc.slug}
                 delay={idx * 0.03}
-                className="rounded-2xl border-2 border-ink-950 bg-white p-5 shadow-[4px_4px_0px_#162036]"
+                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-lg hover:shadow-slate-900/5"
               >
-                <p className="font-mono text-[10px] font-bold text-copper-600">0{idx + 1}</p>
-                <h3 className="mt-1 font-display text-lg font-bold text-ink-950">
+                <p className="text-[11px] font-bold text-blue-600">0{idx + 1}</p>
+                <h3 className="mt-1 font-display text-base font-bold text-slate-950">
                   {svc.shortTitle}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-700">{svc.tagline}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{svc.tagline}</p>
                 <div className="mt-3 pt-1">
                   <Link
                     href={`/services/${svc.slug}`}
@@ -171,8 +171,8 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         </section>
 
         {/* Neighboring Locations Cross-Links */}
-        <section className="mt-14 rounded-2xl border-2 border-ink-950 bg-sand-100 p-6 sm:p-8 shadow-[6px_6px_0px_#162036]">
-          <h2 className="font-display text-xl font-bold text-ink-950">
+        <section className="mt-14 rounded-3xl border border-slate-200/80 bg-surface p-6 sm:p-8">
+          <h2 className="font-display text-xl font-bold text-slate-950">
             Other Nearby Markets We Serve Around Thornton
           </h2>
           <div className="mt-4 flex flex-wrap gap-4">

@@ -20,21 +20,26 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink-950/15 bg-alabaster/95 backdrop-blur-md">
-      {/* Editorial Technical Status Ticker */}
-      <div className="border-b border-ink-950/10 bg-sand-100 text-ink-900">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+      {/* Ultra-slim Modern Live Availability Bar */}
+      <div className="bg-slate-950 text-slate-300">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-copper-500 animate-pulse" />
-            <span>Thornton CO • 24/7 Phone-Only Rapid Dispatch</span>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            <span className="font-medium text-white">
+              24/7 Live Phone Dispatch — Thornton &amp; Adams County, CO
+            </span>
           </div>
-          <span className="hidden text-ink-700 sm:inline">
-            No Lead Forms // HEPA Negative-Air Containment
+          <span className="hidden text-sky-300 sm:inline">
+            IICRC S520 Certified • Phone-Only Rapid Triage
           </span>
         </div>
       </div>
 
-      {/* Main Architectural Masthead */}
+      {/* Sleek Glass Navigation Bar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Logo variant="dark" compact />
 
@@ -51,37 +56,34 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-sand-100 hover:text-ink-950 ${
-                      isActive(item.href) ? "nav-link-active" : "text-ink-800"
+                    className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-100 hover:text-slate-950 ${
+                      isActive(item.href) ? "nav-link-active" : "text-slate-600"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
                   </Link>
                   {servicesOpen && (
                     <div className="absolute left-0 top-full w-72 pt-2">
-                      <div className="rounded-2xl border-2 border-ink-950 bg-white p-2.5 shadow-[6px_6px_0px_#111827]">
+                      <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-2 shadow-2xl shadow-slate-900/10 backdrop-blur-xl">
                         <Link
                           href="/services"
-                          className="block rounded-lg bg-sand-100 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-950 hover:bg-amber-200"
+                          className="block rounded-xl bg-sky-50 px-3.5 py-2.5 text-xs font-bold text-blue-700 hover:bg-sky-100"
                         >
-                          All 9 Mold Services →
+                          All 9 Mold Services Overview →
                         </Link>
-                        <div className="my-1.5 border-t border-sand-200" />
-                        {SERVICE_SLUGS.map((s, idx) => (
+                        <div className="my-1.5 border-t border-slate-100" />
+                        {SERVICE_SLUGS.map((s) => (
                           <Link
                             key={s.slug}
                             href={`/services/${s.slug}`}
-                            className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-sand-100 hover:text-ink-950 ${
+                            className={`block rounded-xl px-3.5 py-2 text-sm font-medium transition-colors hover:bg-slate-50 hover:text-blue-700 ${
                               pathname === `/services/${s.slug}`
-                                ? "bg-amber-100 font-bold text-ink-950 underline decoration-copper-500 underline-offset-4"
-                                : "text-ink-800"
+                                ? "bg-sky-50 font-semibold text-blue-700 underline decoration-cyan-500 underline-offset-4"
+                                : "text-slate-700"
                             }`}
                           >
-                            <span className="font-mono text-[10px] text-copper-600">
-                              0{idx + 1}
-                            </span>
-                            <span>{s.shortTitle}</span>
+                            {s.shortTitle}
                           </Link>
                         ))}
                       </div>
@@ -101,31 +103,31 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-sand-100 hover:text-ink-950 ${
-                      isActive(item.href) ? "nav-link-active" : "text-ink-800"
+                    className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-100 hover:text-slate-950 ${
+                      isActive(item.href) ? "nav-link-active" : "text-slate-600"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
                   </Link>
                   {locationsOpen && (
                     <div className="absolute left-0 top-full w-64 pt-2">
-                      <div className="rounded-2xl border-2 border-ink-950 bg-white p-2.5 shadow-[6px_6px_0px_#111827]">
+                      <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-2 shadow-2xl shadow-slate-900/10 backdrop-blur-xl">
                         <Link
                           href="/locations"
-                          className="block rounded-lg bg-sand-100 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-950 hover:bg-amber-200"
+                          className="block rounded-xl bg-sky-50 px-3.5 py-2.5 text-xs font-bold text-blue-700 hover:bg-sky-100"
                         >
-                          Thornton &amp; 5 Markets →
+                          Thornton &amp; 5 Nearby Markets →
                         </Link>
-                        <div className="my-1.5 border-t border-sand-200" />
+                        <div className="my-1.5 border-t border-slate-100" />
                         {LOCATION_SLUGS.map((l) => (
                           <Link
                             key={l.slug}
                             href={`/locations/${l.slug}`}
-                            className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-sand-100 hover:text-ink-950 ${
+                            className={`block rounded-xl px-3.5 py-2 text-sm font-medium transition-colors hover:bg-slate-50 hover:text-blue-700 ${
                               pathname === `/locations/${l.slug}`
-                                ? "bg-amber-100 font-bold text-ink-950 underline decoration-copper-500 underline-offset-4"
-                                : "text-ink-800"
+                                ? "bg-sky-50 font-semibold text-blue-700 underline decoration-cyan-500 underline-offset-4"
+                                : "text-slate-700"
                             }`}
                           >
                             {l.city}, {l.state}
@@ -142,8 +144,8 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-sand-100 hover:text-ink-950 ${
-                  isActive(item.href) ? "nav-link-active" : "text-ink-800"
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-100 hover:text-slate-950 ${
+                  isActive(item.href) ? "nav-link-active" : "text-slate-600"
                 }`}
               >
                 {item.label}
@@ -160,7 +162,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-ink-950 bg-white text-ink-950 shadow-[2px_2px_0px_#111827] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xs lg:hidden"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
           >
@@ -171,17 +173,17 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t-2 border-ink-950 bg-alabaster px-4 pb-6 pt-4 shadow-xl lg:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 pb-6 pt-4 shadow-2xl lg:hidden">
           <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-lg px-4 py-2.5 text-base font-bold ${
+                className={`rounded-xl px-4 py-2.5 text-base font-semibold ${
                   isActive(item.href)
-                    ? "bg-amber-200/80 text-ink-950 underline decoration-copper-500 decoration-2 underline-offset-4"
-                    : "text-ink-900 hover:bg-sand-100"
+                    ? "bg-sky-50 text-blue-700 underline decoration-cyan-500 decoration-2 underline-offset-4"
+                    : "text-slate-800 hover:bg-slate-50"
                 }`}
               >
                 {item.label}
@@ -189,8 +191,8 @@ export function Header() {
             ))}
 
             <div className="pt-3">
-              <p className="px-4 pb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink-700">
-                9 Mold Services
+              <p className="px-4 pb-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Mold Services
               </p>
               <div className="grid grid-cols-1 gap-0.5 pl-2">
                 {SERVICE_SLUGS.map((s) => (
@@ -198,7 +200,7 @@ export function Header() {
                     key={s.slug}
                     href={`/services/${s.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-md px-3 py-1.5 text-sm text-ink-800 hover:bg-sand-100"
+                    className="rounded-lg px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-blue-700"
                   >
                     {s.shortTitle}
                   </Link>
@@ -207,8 +209,8 @@ export function Header() {
             </div>
 
             <div className="pt-3">
-              <p className="px-4 pb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink-700">
-                5 Nearby Markets
+              <p className="px-4 pb-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Service Areas
               </p>
               <div className="grid grid-cols-2 gap-1 pl-2">
                 {LOCATION_SLUGS.map((l) => (
@@ -216,7 +218,7 @@ export function Header() {
                     key={l.slug}
                     href={`/locations/${l.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-md px-3 py-1.5 text-sm text-ink-800 hover:bg-sand-100"
+                    className="rounded-lg px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-blue-700"
                   >
                     {l.city}, {l.state}
                   </Link>

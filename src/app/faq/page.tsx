@@ -54,34 +54,32 @@ export default function FaqPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Main 10 FAQs Column */}
           <div className="lg:col-span-8">
             <FaqAccordion items={FAQ_ITEMS} />
           </div>
 
-          {/* Sticky Architectural Sidebar */}
           <aside className="lg:col-span-4 space-y-6">
             <AnimatedSection className="sticky top-28 space-y-6">
-              <div className="overflow-hidden rounded-2xl border-2 border-ink-950 bg-white shadow-[7px_7px_0px_#162036]">
-                <div className="relative aspect-[4/3] w-full bg-sand-100">
+              <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/10">
+                <div className="relative aspect-[4/3] w-full bg-slate-100">
                   <Image
                     src="/images/mold-inspection.jpg"
                     alt="Mold specialist ready to answer Thornton homeowner questions by phone"
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover object-[50%_20%]"
                   />
                 </div>
-                <div className="border-t-2 border-ink-950 p-6">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-copper-600">
+                <div className="p-6">
+                  <span className="inline-flex items-center rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-700">
                     Direct Phone Triage
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-ink-950">
+                  </span>
+                  <h2 className="mt-3 font-display text-xl font-bold text-slate-950">
                     Speak Live With a Thornton Remediation Specialist
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-700">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     Skip guessing from online forums. Tap Call Now to describe your basement,
                     attic, or bathroom issue and get immediate local containment guidance.
                   </p>

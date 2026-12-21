@@ -3,6 +3,7 @@ import Image from "next/image";
 import { BodyLink } from "./BodyLink";
 import { AnimatedSection } from "./AnimatedSection";
 import { CallNowButton } from "./CallNowButton";
+import { CheckCircle2 } from "lucide-react";
 
 export type TextPart =
   | string
@@ -43,15 +44,19 @@ interface RichContentSectionsProps {
 
 export function RichContentSections({ sections }: RichContentSectionsProps) {
   return (
-    <div className="divide-y-2 divide-ink-950/10">
+    <div className="space-y-12">
       {sections.map((sec, idx) => {
         const hasImage = Boolean(sec.imageSrc);
         const reverse = idx % 2 === 1;
-        const sectionNum = String(idx + 1).padStart(2, "0");
 
         return (
-          <AnimatedSection key={sec.id} className="scroll-mt-28 py-12 first:pt-4 last:pb-4">
-            <section id={sec.id}>
+          <AnimatedSection key={sec.id} className="scroll-mt-28">
+            <section
+              id={sec.id}
+              className={`rounded-[2rem] border border-slate-200/75 p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.08)] ${
+                idx % 2 === 1 ? "bg-surface/80" : "bg-white"
+              }`}
+            >
               <div
                 className={
                   hasImage
@@ -59,7 +64,7 @@ export function RichContentSections({ sections }: RichContentSectionsProps) {
                     : "max-w-4xl"
                 }
               >
-                {/* Editorial Prose Column */}
+                {/* Clean Modern Prose Column */}
                 <div
                   className={
                     hasImage
@@ -67,35 +72,33 @@ export function RichContentSections({ sections }: RichContentSectionsProps) {
                       : ""
                   }
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-7 items-center rounded-md border border-ink-950 bg-amber-300 px-2 font-mono text-xs font-bold text-ink-950">
-                      {sectionNum}
+                  {sec.eyebrow && (
+                    <span className="inline-flex items-center rounded-full bg-sky-50 px-3.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-600/15">
+                      {sec.eyebrow}
                     </span>
-                    {sec.eyebrow && (
-                      <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-copper-600">
-                        {sec.eyebrow}
-                      </p>
-                    )}
-                  </div>
+                  )}
 
-                  <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-ink-950 sm:text-3xl lg:text-[2.1rem]">
+                  <h2 className="mt-4 font-display text-2xl font-bold leading-tight text-slate-950 sm:text-3xl lg:text-[2.05rem]">
                     {sec.heading}
                   </h2>
 
-                  <div className="mt-6 space-y-4 text-[16px] leading-[1.82] text-ink-800">
+                  <div className="mt-5 space-y-4 text-[15.5px] leading-[1.82] text-slate-600">
                     {sec.paragraphs.map((para, pIdx) => (
                       <p key={pIdx}>{renderTextParts(para)}</p>
                     ))}
                   </div>
 
                   {sec.bullets && sec.bullets.length > 0 && (
-                    <ul className="mt-7 space-y-3.5 border-l-4 border-cobalt-600 bg-white p-6 shadow-xs ring-1 ring-ink-950/10">
+                    <ul className="mt-7 space-y-3 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
                       {sec.bullets.map((bullet, bIdx) => (
                         <li
                           key={bIdx}
-                          className="flex items-start gap-3 text-sm leading-relaxed text-ink-900"
+                          className="flex items-start gap-3 text-sm leading-relaxed text-slate-700"
                         >
-                          <span className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-copper-500" />
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+                            aria-hidden="true"
+                          />
                           <span>{renderTextParts(bullet)}</span>
                         </li>
                       ))}
@@ -103,13 +106,13 @@ export function RichContentSections({ sections }: RichContentSectionsProps) {
                   )}
 
                   {sec.showInlineCta && (
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-ink-950 bg-sand-100 p-5 shadow-[5px_5px_0px_#111827]">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-200/70 bg-gradient-to-r from-sky-50 via-blue-50/70 to-white p-5">
                       <div>
-                        <p className="font-display text-lg font-bold text-ink-950">
+                        <p className="font-display text-base font-bold text-slate-950">
                           Need Fast Mold Assessment in Thornton?
                         </p>
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-ink-700">
-                          Direct phone triage • No forms required
+                        <p className="text-xs text-slate-500">
+                          Speak directly with a certified specialist — zero forms required.
                         </p>
                       </div>
                       <CallNowButton size="sm" />
@@ -117,15 +120,15 @@ export function RichContentSections({ sections }: RichContentSectionsProps) {
                   )}
                 </div>
 
-                {/* Sticky Architectural Photo Frame */}
+                {/* Sleek Floating Photo Card */}
                 {hasImage && sec.imageSrc && (
                   <div
                     className={`lg:col-span-5 lg:sticky lg:top-28 ${
                       reverse ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <figure className="overflow-hidden rounded-2xl border-2 border-ink-950 bg-white shadow-[8px_8px_0px_#162036]">
-                      <div className="relative aspect-[4/3] w-full bg-sand-100">
+                    <figure className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_24px_50px_-15px_rgba(15,23,42,0.14)]">
+                      <div className="relative aspect-[4/3] w-full bg-slate-100">
                         <Image
                           src={sec.imageSrc}
                           alt={sec.imageAlt || sec.heading}
@@ -135,8 +138,7 @@ export function RichContentSections({ sections }: RichContentSectionsProps) {
                         />
                       </div>
                       {sec.imageCaption && (
-                        <figcaption className="border-t-2 border-ink-950 bg-sand-100 px-4 py-3 font-mono text-[11px] leading-relaxed text-ink-800">
-                          <span className="mr-1.5 font-bold text-copper-600">FIG {sectionNum} —</span>
+                        <figcaption className="border-t border-slate-100 bg-white px-5 py-3.5 text-xs leading-relaxed text-slate-500">
                           {sec.imageCaption}
                         </figcaption>
                       )}

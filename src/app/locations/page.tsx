@@ -47,20 +47,19 @@ export default function LocationsHubPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        {/* 5 Nearby Markets Cards Grid */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <section aria-labelledby="nearby-cities-grid">
-          <AnimatedSection className="max-w-3xl border-b-2 border-ink-950 pb-6">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-copper-600">
+          <AnimatedSection className="max-w-3xl">
+            <span className="inline-flex items-center rounded-full bg-sky-50 px-3.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-600/15">
               Five Dedicated Neighboring Cities
-            </p>
+            </span>
             <h2
               id="nearby-cities-grid"
-              className="mt-2 font-display text-3xl font-bold text-ink-950 sm:text-4xl"
+              className="mt-3 font-display text-3xl font-bold text-slate-950 sm:text-4xl"
             >
               Local Mold Removal Guides for Five Communities Bordering Thornton
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Select your city below to review local soil, housing era, zip-code coverage, and
               rapid phone-only mold remediation dispatch details.
             </p>
@@ -71,9 +70,9 @@ export default function LocationsHubPage() {
               <AnimatedCard
                 key={loc.slug}
                 delay={idx * 0.05}
-                className="group flex flex-col overflow-hidden rounded-2xl border-2 border-ink-950 bg-white shadow-[6px_6px_0px_#162036]"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:border-blue-300/70 hover:shadow-2xl hover:shadow-slate-900/10"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand-100">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
                     src={loc.heroImage}
                     alt={loc.heroAlt}
@@ -81,25 +80,25 @@ export default function LocationsHubPage() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute bottom-3 left-3 rounded-md border border-ink-950 bg-amber-300 px-2.5 py-0.5 font-mono text-[11px] font-bold text-ink-950">
+                  <span className="absolute bottom-3 left-3 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-sky-300 backdrop-blur-md">
                     {loc.distanceFromThornton}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-copper-600">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-blue-700">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     {loc.county}
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl font-bold text-ink-950">
+                  <h3 className="mt-1.5 font-display text-xl font-bold text-slate-950">
                     Mold Removal {loc.city}, {loc.state}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
                     {loc.cardSummary}
                   </p>
-                  <p className="mt-3 font-mono text-[11px] font-semibold text-ink-600">
+                  <p className="mt-3 text-xs font-medium text-slate-400">
                     ZIP: {loc.zipCodes.join(" • ")}
                   </p>
-                  <div className="mt-5 border-t border-ink-950/10 pt-4">
+                  <div className="mt-5 border-t border-slate-100 pt-4">
                     <Link
                       href={`/locations/${loc.slug}`}
                       className="body-link inline-flex items-center gap-1.5 text-sm"
@@ -114,7 +113,6 @@ export default function LocationsHubPage() {
           </div>
         </section>
 
-        {/* Full ~2000+ word Locally-Optimized Regional Guide */}
         <div className="mt-16">
           <RichContentSections sections={LOCATIONS_HUB_SECTIONS} />
         </div>

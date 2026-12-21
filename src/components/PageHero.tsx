@@ -34,25 +34,25 @@ export function PageHero({
   ],
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b-2 border-ink-950 bg-alabaster editorial-grid-bg text-ink-950">
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <section className="relative overflow-hidden border-b border-slate-200/70 hero-mesh">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-700"
+            className="mb-7 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500"
           >
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={crumb.label}>
-                {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-copper-500" aria-hidden="true" />}
+                {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />}
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="underline decoration-cobalt-500/50 underline-offset-4 hover:text-ink-950 hover:decoration-copper-500"
+                    className="underline decoration-sky-400/50 underline-offset-4 hover:text-blue-700 hover:decoration-blue-600"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="font-bold text-ink-950">{crumb.label}</span>
+                  <span className="font-semibold text-slate-900">{crumb.label}</span>
                 )}
               </React.Fragment>
             ))}
@@ -60,44 +60,42 @@ export function PageHero({
         )}
 
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Editorial Left Column */}
-          <AnimatedSection className="lg:col-span-7" direction="up">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-ink-950/20 bg-sand-100 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-900">
-              <span className="h-2 w-2 rounded-full bg-copper-500 animate-pulse" />
+          {/* Sleek Modern Left Column */}
+          <AnimatedSection className="lg:col-span-6" direction="up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-4 py-1.5 text-xs font-semibold text-blue-700 shadow-xs backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>{eyebrow}</span>
             </div>
 
-            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink-950 sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem]">
               {title}
             </h1>
 
-            <p className="mt-5 max-w-2xl border-l-4 border-copper-500 pl-5 text-base leading-relaxed text-ink-800 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
               {subtitle}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <CallNowButton size="lg" showPulse />
-              <div className="font-mono text-[11px] leading-relaxed text-ink-700">
-                <p className="font-bold uppercase tracking-wider text-ink-950">
-                  Direct Specialist Phone Line
-                </p>
-                <p>No forms • No waiting • Immediate Thornton triage</p>
+              <div className="text-xs leading-relaxed text-slate-500">
+                <p className="font-semibold text-slate-900">Direct Specialist Line</p>
+                <p>No forms • Instant Thornton triage</p>
               </div>
             </div>
 
-            {/* Crisp Architectural Telemetry Strip */}
-            <div className="mt-10 grid grid-cols-1 gap-3 border-t-2 border-ink-950/15 pt-6 sm:grid-cols-3">
+            {/* Clean Glass Trust Pills */}
+            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {badges.map((badge, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-2.5 rounded-xl border border-ink-950/10 bg-white/85 px-3.5 py-2.5 text-xs font-semibold text-ink-900 shadow-xs"
+                  className="flex items-start gap-2.5 rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-3 text-xs font-medium text-slate-700 shadow-xs backdrop-blur-sm"
                 >
                   {i === 0 ? (
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-copper-500" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
                   ) : i === 1 ? (
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-600" aria-hidden="true" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600" aria-hidden="true" />
                   ) : (
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                   )}
                   <span>{badge}</span>
                 </div>
@@ -105,35 +103,35 @@ export function PageHero({
             </div>
           </AnimatedSection>
 
-          {/* Architectural Framed Right Image Column */}
-          <AnimatedSection className="lg:col-span-5" direction="right" delay={0.1}>
+          {/* Floating High-Impact Photo + Glassmorphic Overlay Card */}
+          <AnimatedSection className="lg:col-span-6" direction="right" delay={0.1}>
             <div className="relative">
-              {/* Decorative offset brass/indigo architectural block */}
+              {/* Soft ambient blue-cyan halo */}
               <div
-                className="pointer-events-none absolute -bottom-3 -right-3 h-full w-full rounded-2xl border-2 border-ink-950 bg-amber-300/80"
+                className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-blue-500/20 via-cyan-400/15 to-transparent blur-2xl"
                 aria-hidden="true"
               />
-              <div className="relative overflow-hidden rounded-2xl border-2 border-ink-950 bg-ink-950">
+              <div className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-slate-900 shadow-[0_28px_60px_-15px_rgba(15,23,42,0.22)]">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={imageSrc}
                     alt={imageAlt}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    sizes="(max-width: 1024px) 100vw, 48vw"
                     className="object-cover object-[50%_20%]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/75 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
                 </div>
 
-                {/* Floating Technical Stamp */}
-                <div className="flex items-center justify-between gap-3 border-t-2 border-ink-950 bg-ink-950 px-5 py-4 text-alabaster">
+                {/* Floating Apple-style Frosted Glass Telemetry Card */}
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl border border-white/20 bg-slate-950/75 px-5 py-3.5 text-white backdrop-blur-xl">
                   <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">
-                      HEPA 99.97% // 0.3 MICRONS
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+                      99.97% HEPA Negative Air
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-slate-200">
-                      Thornton Certified Containment Crew
+                    <p className="text-xs font-medium text-slate-200">
+                      Certified Thornton Containment Crew
                     </p>
                   </div>
                   <CallNowButton variant="secondary" size="sm" />
