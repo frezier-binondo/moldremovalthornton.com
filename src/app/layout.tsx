@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: "Mold Removal Thornton, CO",
   description:
     "Fast, certified mold removal in Thornton, CO. Phone-only 24/7 dispatch for black mold, basement, attic, crawl space, and water damage remediation across Adams County.",
+  verification: {
+    google: "B5SBFd6nUaKO3wZRpqFfqiXpC3omyjixtlb48ESNK0Q",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
